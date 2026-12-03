@@ -1,13 +1,15 @@
+
 import mongoose from 'mongoose';
 
-const connectDB = (url) => {
-  mongoose.set('strictQuery', true);
-  mongoose.connect(url)
-    .then(() => console.log('connected to mongo'))
-    .catch((err) => {
-      console.error('failed to connect with mongo');
-      console.error(err);
-    });
+const connectDB = async (url) => {
+  try {
+    await mongoose.connect(url);
+    console.log('MongoDB connected successfully');
+  } catch (error) {
+    console.error('MongoDB connection failed:', error.message);
+    throw error;
+  }
 };
 
 export default connectDB;
+
